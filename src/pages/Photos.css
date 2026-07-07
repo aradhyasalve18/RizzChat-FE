@@ -3,9 +3,11 @@
   height: 350px;
   max-height: 350px;
   overflow-y: auto;
-  background: #333;
+  background: var(--bg-card, rgba(30, 41, 59, 0.7));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-radius: 10px;
-  border: 1px solid #555;
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.05));
   padding: 12px;
   display: flex;
   flex-direction: column;
@@ -13,9 +15,9 @@
 }
 
 .post-row {
-  flex: 0 0 auto;
   display: flex;
   flex-direction: column;
+  width: 100%;
 }
 
 .post-row.sent {
@@ -29,22 +31,33 @@
 .post-sender {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  color: #aaa;
-  margin-bottom: 4px;
+  gap: 8px;
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 8px;
   padding: 0 4px;
+  font-weight: 500;
 }
 
 .post-bubble {
-  max-width: 60%;
-  background: #555;
-  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+  background: #1e293b;
+  border-radius: 16px;
   overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-bubble:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
 
 .post-row.sent .post-bubble {
-  background: #007bff;
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.2);
 }
 
 .post-image {
@@ -52,52 +65,81 @@
   aspect-ratio: 4 / 5;
   display: block;
   object-fit: cover;
-  background: #222;
+  background: #0f172a;
+  transition: opacity 0.3s ease;
+}
+
+.post-image:hover {
+  opacity: 0.95;
 }
 
 .post-caption {
-  color: #fff;
+  color: #f8fafc;
   text-align: left;
-  padding: 8px 12px;
+  padding: 12px 16px;
   font-size: 14px;
+  line-height: 1.5;
 }
 
 .post-delete {
-  width: auto;
-  padding: 4px 10px;
+  margin: 12px 16px;
+  padding: 6px 12px;
   font-size: 12px;
-  background: #dc3545;
-  border-radius: 6px;
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 600;
 }
 
 .post-delete:hover {
-  background: #e4606d;
-  transform: none;
+  background: #ef4444;
+  color: #fff;
+  border-color: #ef4444;
+  box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.4);
 }
 
+/* Modal styling for premium feel */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 1000;
+  animation: fadeIn 0.3s ease;
 }
 
 .modal-box {
-  background: #333;
-  padding: 30px;
-  border-radius: 15px;
-  border: 1px solid #555;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  width: 380px;
+  background: rgba(30, 41, 59, 0.9);
+  padding: 32px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  width: 90%;
+  max-width: 400px;
   text-align: center;
+  animation: slideUp 0.3s ease;
 }
 
 .modal-box h2 {
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   font-size: 24px;
-  color: #fff;
+  color: #f8fafc;
   font-weight: 700;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
