@@ -39,7 +39,7 @@ function ForgotPassword() {
           />
         </div>
 
-        <button onClick={handleSubmit}>
+        <button className="btn-primary" onClick={handleSubmit}>
           Send Reset Email
         </button>
       </div>

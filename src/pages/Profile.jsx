@@ -75,25 +75,23 @@ function Profile(){
         <h2>My Profile</h2>
 
         <div className="button-group">
-          <button onClick={handleChangePassword} style={{ backgroundColor: "#ffc107", padding: "8px", fontSize: "14px" }}>
+          <button className="btn-warning" onClick={handleChangePassword}>
             Change Password
           </button>
 
-          <button onClick={handleDeleteDetails} style={{ backgroundColor: "#dc3545", padding: "8px", fontSize: "14px" }}>
+          <button className="btn-danger" onClick={handleDeleteDetails}>
             Delete Details
           </button>
         </div>
 
         {activeTab === "changePassword" && (
-          <form onSubmit={handleSubmit} style={{ marginTop: "20px", textAlign: "left" }}>
+          <form className="profile-form" onSubmit={handleSubmit}>
             <div className="form-group">
               <label>New Password</label>
               <input
                 type="password"
                 name="newPassword"
                 placeholder="Enter your new password"
-
-
                 required
               />
             </div>
@@ -103,43 +101,39 @@ function Profile(){
                 type="password"
                 name="confirmPassword"
                 placeholder="Confirm your new password"
-
-
                 required
               />
             </div>
-            <button type="submit" style={{ backgroundColor: "#ffc107", width: "100%" }}>
+            <button type="submit" className="btn-warning w-100">
               Change Password
             </button>
           </form>
         )}
 
         {activeTab === "delete" && (
-          <form onSubmit={handleSubmit} style={{ marginTop: "20px", textAlign: "left" }}>
+          <form className="profile-form" onSubmit={handleSubmit}>
             <div className="form-group">
               <label>Confirm Deletion</label>
-              <p style={{ color: "#ccc", marginBottom: "10px" }}>
+              <p className="helper-text">
                 Are you sure you want to delete your account? This action cannot be undone.
               </p>
-              <p style={{ color: "#ccc", marginBottom: "10px", fontSize: "12px" }}>
+              <p className="helper-text small">
                 Type <strong>CONFIRM</strong> in the box below to proceed.
               </p>
               <input
                 type="text"
                 name="confirmText"
                 placeholder="Type CONFIRM to delete"
-
-
                 required
               />
             </div>
-            <button type="submit" style={{ backgroundColor: "#dc3545", width: "100%" }}>
+            <button type="submit" className="btn-danger w-100">
               Delete Account
             </button>
           </form>
         )}
 
-        <button onClick={handleBackToHome} style={{ marginTop: "20px", width: "100%", backgroundColor: "#6c757d", padding: "12px" }}>
+        <button className="btn-secondary w-100 mt-20" onClick={handleBackToHome}>
           Back to Home
         </button>
       </div>

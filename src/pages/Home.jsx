@@ -63,15 +63,15 @@ function Home(){
 
 
         <div className="button-group">
-          <button onClick={()=>nav("/profile")}  style={{ backgroundColor: "#28a745" }}>
+          <button className="btn-profile" onClick={()=>nav("/profile")}>
             Profile
           </button>
 
-          <button onClick={()=>nav("/photos")} style={{ backgroundColor: "#007bff" }}>
+          <button className="btn-snaps" onClick={()=>nav("/photos")}>
             Snaps
           </button>
 
-          <button onClick={()=>signOut(auth).then(()=>nav("/login"))} style={{ backgroundColor: "#dc3545" }}>
+          <button className="btn-logout" onClick={()=>signOut(auth).then(()=>nav("/login"))}>
             Logout
           </button>
         </div>

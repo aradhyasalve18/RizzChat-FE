@@ -79,16 +79,17 @@ function Signup(){
             />
           </div>
 
-          <button type="submit">Sign Up</button>
+          <button type="submit" className="btn-primary">Sign Up</button>
 
-       
-          <button
-            type="button"
-            onClick={()=>nav("/login")}
-            style={{ marginTop: "10px", backgroundColor: "#6c757d" }}
-          >
-            Go to Login
-          </button>
+          <div className="button-group">
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={()=>nav("/login")}
+            >
+              Go to Login
+            </button>
+          </div>
         </form>
       </div>
     </div>

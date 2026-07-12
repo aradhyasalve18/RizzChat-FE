@@ -70,7 +70,6 @@
 button {
   width: 100%;
   padding: 14px;
-  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
   color: #ffffff;
   font-size: 16px;
   border: none;
@@ -78,13 +77,10 @@ button {
   cursor: pointer;
   transition: all 0.3s ease;
   font-weight: 600;
-  box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.4), 0 2px 4px -1px rgba(99, 102, 241, 0.2);
 }
 
 button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.5), 0 4px 6px -2px rgba(99, 102, 241, 0.3);
-  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
 }
 
 button:active {
@@ -104,12 +100,110 @@ button:active {
   font-size: 15px;
 }
 
-.button-group button:nth-child(2) {
+/* General Button Styles */
+button.btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.4), 0 2px 4px -1px rgba(99, 102, 241, 0.2);
+}
+button.btn-primary:hover {
+  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+  box-shadow: 0 6px 12px -3px rgba(99, 102, 241, 0.5);
+}
+
+button.btn-blue, .button-group .btn-snaps {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.3);
+}
+button.btn-blue:hover, .button-group .btn-snaps:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  box-shadow: 0 4px 8px rgba(37, 99, 235, 0.4);
+}
+
+button.btn-danger, .button-group .btn-logout {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  box-shadow: 0 2px 4px rgba(220, 38, 38, 0.3);
+}
+button.btn-danger:hover, .button-group .btn-logout:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  box-shadow: 0 4px 8px rgba(220, 38, 38, 0.4);
+}
+
+button.btn-warning {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  box-shadow: 0 2px 4px rgba(217, 119, 6, 0.3);
+}
+button.btn-warning:hover {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  box-shadow: 0 4px 8px rgba(217, 119, 6, 0.4);
+}
+
+button.btn-secondary, .btn-forgot {
   background: rgba(255, 255, 255, 0.1);
   box-shadow: none;
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
-
-.button-group button:nth-child(2):hover {
+button.btn-secondary:hover, .btn-forgot:hover {
   background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.button-group .btn-profile, button.btn-signup {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 2px 4px rgba(5, 150, 105, 0.3);
+}
+.button-group .btn-profile:hover, button.btn-signup:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  box-shadow: 0 4px 8px rgba(5, 150, 105, 0.4);
+}
+
+.btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Utilities */
+.w-100 { width: 100%; }
+.mt-20 { margin-top: 20px; }
+.profile-form { margin-top: 20px; text-align: left; }
+.helper-text { color: #94a3b8; margin-bottom: 12px; font-size: 14px; line-height: 1.5; }
+.helper-text.small { font-size: 12px; }
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .container {
+    padding: 16px;
+  }
+
+  .form-box {
+    width: 100%;
+    padding: 24px;
+    border-radius: 12px;
+  }
+
+  .form-box h2 {
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  .form-group input {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  button {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .button-group {
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .button-group button {
+    padding: 10px 6px;
+    font-size: 13px;
+  }
 }

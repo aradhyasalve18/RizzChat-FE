@@ -50,22 +50,22 @@ function Login(){
             />
           </div>
 
-          <button type="submit">Login</button>
+          <button type="submit" className="btn-primary">Login</button>
 
       
           <div className="button-group">
             <button 
               type="button" 
+              className="btn-forgot"
               onClick={()=>nav("/forgot")}
-              style={{ backgroundColor: "#ffc107" }}
             >
               Forgot Password
             </button>
 
             <button
               type="button"
+              className="btn-signup"
               onClick={()=>nav("/")}
-              style={{ backgroundColor: "#28a745" }}
             >
               Signup
             </button>

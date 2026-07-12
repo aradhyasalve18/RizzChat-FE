@@ -88,11 +88,11 @@ function Photos(){
         <h2>Snaps</h2>
 
         <div className="button-group">
-          <button onClick={()=>setShowForm(true)} style={{ backgroundColor: "#007bff", display: "flex", alignItems: "center", justifyContent: "center", gap: "6px" }}>
+          <button className="btn-primary btn-icon" onClick={()=>setShowForm(true)}>
             <FiPlus /> Add Snap
           </button>
 
-          <button onClick={()=>nav("/home")} style={{ backgroundColor: "#6c757d" }}>
+          <button className="btn-secondary" onClick={()=>nav("/home")}>
             Home
           </button>
         </div>
@@ -149,10 +149,10 @@ function Photos(){
               </div>
 
               <div className="button-group">
-                <button type="submit" disabled={uploading} style={{ backgroundColor: "#007bff" }}>
+                <button type="submit" className="btn-primary" disabled={uploading}>
                   {uploading ? "Uploading..." : "Upload"}
                 </button>
-                <button type="button" onClick={closeForm} style={{ backgroundColor: "#6c757d" }}>
+                <button type="button" className="btn-secondary" onClick={closeForm}>
                   Cancel
                 </button>
               </div>

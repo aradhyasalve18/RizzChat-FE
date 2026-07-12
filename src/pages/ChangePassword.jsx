@@ -68,7 +68,7 @@ function ChangePassword(){
             />
           </div>
 
-          <button type="submit">Change Password</button>
+          <button type="submit" className="btn-primary">Change Password</button>
         </form>
       </div>
     </div>
